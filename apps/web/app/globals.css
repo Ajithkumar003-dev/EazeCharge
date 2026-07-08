@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 94%;
+    --card: 240 12% 8%;
+    --primary: 195 100% 50%;
+    --muted: 240 6% 55%;
+    --border: 240 8% 15%;
+    --radius: 12px;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-white;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-primary/30 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-primary/50; }
+
+  /* Mapbox overrides */
+  .mapboxgl-ctrl-logo,
+  .mapboxgl-ctrl-attrib { display: none !important; }
+
+  .mapboxgl-map { font-family: var(--font-jakarta), sans-serif !important; }
+}
+
+@layer components {
+  /* ── Glassmorphism ─────────────────────────────────────── */
+  .glass {
+    @apply bg-card-glass backdrop-blur-md border border-white/8 shadow-glass;
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl p-4;
+  }
+
+  /* ── Charger status badges ─────────────────────────────── */
+  .status-available { @apply bg-charger-available/20 text-charger-available border-charger-available/30; }
+  .status-occupied  { @apply bg-charger-occupied/20 text-charger-occupied border-charger-occupied/30; }
+  .status-offline   { @apply bg-charger-offline/20 text-charger-offline border-charger-offline/30; }
+
+  /* ── VoltScore bands ───────────────────────────────────── */
+  .volt-green  { @apply text-volt-green; }
+  .volt-yellow { @apply text-volt-yellow; }
+  .volt-red    { @apply text-volt-red; }
+
+  /* ── Connector type badge ──────────────────────────────── */
+  .connector-badge {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full border
+           bg-primary/10 text-primary border-primary/30;
+  }
+
+  /* ── Bottom drawer ─────────────────────────────────────── */
+  .bottom-drawer {
+    @apply fixed bottom-0 left-0 right-0 z-30
+           glass rounded-t-3xl
+           transition-transform duration-300 ease-out;
+  }
+
+  /* ── Primary CTA button ────────────────────────────────── */
+  .btn-primary {
+    @apply bg-primary text-background font-bold
+           rounded-xl px-6 py-3
+           hover:bg-primary-600 active:scale-95
+           transition-all duration-150
+           shadow-glow-blue
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply bg-white/5 text-white border border-white/10
+           rounded-xl px-6 py-3
+           hover:bg-white/10 active:scale-95
+           transition-all duration-150;
+  }
+
+  /* ── Input ─────────────────────────────────────────────── */
+  .input {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl
+           px-4 py-3 text-white placeholder:text-muted
+           focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30
+           transition-all duration-150;
+  }
+}
+
+@layer utilities {
+  .text-gradient-blue {
+    @apply bg-gradient-to-r from-primary to-cyan-300 bg-clip-text text-transparent;
+  }
+  .text-gradient-volt {
+    @apply bg-gradient-to-r from-volt-green to-emerald-400 bg-clip-text text-transparent;
+  }
+
+  /* Safe area insets for mobile */
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .pt-safe { padding-top: env(safe-area-inset-top); }
+}
+
+/* ── Charger pin animations ───────────────────────────────── */
+@keyframes charger-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.9; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.charger-pin-available { animation: charger-pulse 2s ease-in-out infinite; }
+
+.charger-pin-ring {
+  @apply absolute inset-0 rounded-full;
+  animation: pulse-ring 2s ease-out infinite;
+}
